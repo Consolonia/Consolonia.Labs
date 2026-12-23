@@ -19,4 +19,4 @@ Before starting .NET, the page creates the terminal, loads the fit addon (and op
 globalThis.consolonia = { terminal, fitAddon };
 ```
 
-See the `Consolonia.Gallery.Browser` project in the [Consolonia repository](https://github.com/Consolonia/Consolonia) for a complete page.
+See [Consolonia.Gallery.Browser](../browser/Consolonia.Gallery.Browser/readme.md) for a complete page.
