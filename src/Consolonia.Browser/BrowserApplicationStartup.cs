@@ -53,7 +53,7 @@ namespace Consolonia
             ConsoloniaLifetime lifetime = ApplicationStartup.CreateLifetime(builder, args);
             lifetime.Exit += (_, _) => lifetime.Dispose();
 
-            lifetime.SetupCore(args);
+            lifetime.Setup(args);
             lifetime.MainWindow.Show();
             console.StartInputLoop();
 

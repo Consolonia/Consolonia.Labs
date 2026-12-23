@@ -39,6 +39,11 @@ namespace Consolonia.Browser
         // xterm.js draws the mouse pointer (the browser's own) and reports moves (mode 1003)
         private const ConsoleCapabilities XtermCapabilities = ConsoleCapabilities.SupportsMouseCursor;
 
+        // The cell size to assume until xterm.js has measured its cells: the common 8x16 VGA text cell,
+        // the same fallback Consolonia.Core uses for terminals that don't report one.
+        private const int FallbackCellPixelWidth = 8;
+        private const int FallbackCellPixelHeight = 16;
+
         private static readonly (string, Key)[] Ss3Keys =
         [
             // F1-F4, and the cursor keys in application cursor mode
@@ -117,7 +122,7 @@ namespace Consolonia.Browser
             int height = (int)BrowserInterop.GetCellHeight();
             return width > 0 && height > 0
                 ? (width, height)
-                : (DefaultCellPixelSize.Width, DefaultCellPixelSize.Height);
+                : (FallbackCellPixelWidth, FallbackCellPixelHeight);
         }
 
         // There is no synchronous way to read a reply from xterm.js, and nothing needs one.

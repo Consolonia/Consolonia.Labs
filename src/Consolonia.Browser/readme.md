@@ -25,4 +25,4 @@ The easiest way to start is the `consolonia.browserapp` template from [Consoloni
 dotnet new consolonia.browserapp -n MyApp.Browser --app ../MyApp/MyApp.csproj --appType MyApp.App
 ```
 
-Consolonia.Browser references `Consolonia.Core` at one exact version: it uses Core internals, so your app must use the Consolonia release it was built for.
+Consolonia.Browser needs at least the Consolonia version it was built against. An app on an older Consolonia is lifted to that version.

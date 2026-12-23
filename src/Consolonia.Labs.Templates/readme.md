@@ -21,7 +21,7 @@ dotnet new consolonia.browserapp -n MyApp.Browser --app ../MyApp/MyApp.csproj --
 | `--app` | Path to the project that contains your `App`, relative to the new project. Without it, the project has a commented-out reference to fill in. |
 | `--appType` | Full name of your `Application` class. Defaults to `App`. |
 
-The generated project references the Consolonia.Browser version from the same Labs release as this template. Your app must use the Consolonia version that Consolonia.Browser was built for.
+The generated project references the Consolonia.Browser version from the same Labs release as this template. Consolonia.Browser needs at least the Consolonia version it was built against, so an app on an older Consolonia is lifted to that version.
 
 Then:
 1. Copy the builder calls from your console head's `Program.cs` into the new `Program.cs`, leaving out desktop-only ones such as `UseAutoDetectedConsole()` and `WithDeveloperTools()`.
