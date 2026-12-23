@@ -7,8 +7,6 @@
 
     <PropertyGroup>
         <ConsoloniaVersion>12.1.4</ConsoloniaVersion>
-        <!--Consolonia package version referenced by the projects (Avalonia version + Consolonia build)-->
-        <ConsoloniaPackageVersion>12.1.4.21</ConsoloniaPackageVersion>
         <ConsoloniaVersionLatest>$(ConsoloniaVersion).*</ConsoloniaVersionLatest>
         <!--If ran not by pipeline - defining for local run-->
         <BUILD_VERSION Condition="'$(BUILD_VERSION)' == ''">0</BUILD_VERSION>
