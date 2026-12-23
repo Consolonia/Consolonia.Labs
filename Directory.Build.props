@@ -6,13 +6,15 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <ConsoloniaVersion>11.3.12</ConsoloniaVersion>
+        <ConsoloniaVersion>12.1.4</ConsoloniaVersion>
+        <!--Consolonia package version referenced by the projects (Avalonia version + Consolonia build)-->
+        <ConsoloniaPackageVersion>12.1.4.21</ConsoloniaPackageVersion>
         <ConsoloniaVersionLatest>$(ConsoloniaVersion).*</ConsoloniaVersionLatest>
         <!--If ran not by pipeline - defining for local run-->
         <BUILD_VERSION Condition="'$(BUILD_VERSION)' == ''">0</BUILD_VERSION>
         <VersionPrefix>$(ConsoloniaVersion).$(BUILD_VERSION)</VersionPrefix>
 
-        <AvaloniaVersion>11.3.12</AvaloniaVersion>
+        <AvaloniaVersion>12.1.4</AvaloniaVersion>
     </PropertyGroup>
 
     <PropertyGroup>

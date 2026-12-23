@@ -5,7 +5,7 @@
         xmlns:vm="using:Consolonia.PreviewHost.ViewModels"
         mc:Ignorable="d"
         x:Class="Consolonia.PreviewHost.Views.MainWindow"
-        x:DataType="vm:ProjectViewModel">
+        x:DataType="vm:AppViewModel">
 
     <Grid RowDefinitions="Auto *">
         <Menu>

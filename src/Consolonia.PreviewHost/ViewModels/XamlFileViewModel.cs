@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Runtime.Loader;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -67,7 +68,13 @@ namespace Consolonia.PreviewHost.ViewModels
                     }
 
 
-                object content = AvaloniaRuntimeXamlLoader.Load(xaml, Assembly, designMode: true);
+                // XamlX resolves clr-namespace types with Type.GetType("type, assembly"), which only sees the
+                // project's load context when that context is the contextual reflection context.
+                object content;
+                using (AssemblyLoadContext.GetLoadContext(Assembly)?.EnterContextualReflection())
+                {
+                    content = AvaloniaRuntimeXamlLoader.Load(xaml, Assembly, designMode: true);
+                }
                 if (content is TopLevel top)
                     // If the root element is a TopLevel, we can't use it as the content of the panel
                     if (top.Content != null)
@@ -87,7 +94,7 @@ namespace Consolonia.PreviewHost.ViewModels
                     };
 
                     panel.Child = control;
-                    Design.ApplyDesignModeProperties(panel, control);
+                    ApplyDesignModeProperties(panel, control);
 
                     if (control.IsSet(Design.WidthProperty))
                     {
@@ -113,6 +120,19 @@ namespace Consolonia.PreviewHost.ViewModels
                 return new TextBlock { Text = e.Message };
             }
 #pragma warning restore CA1031 // Do not catch general exception types
+        }
+
+        /// <summary>
+        ///     Replacement for Design.ApplyDesignModeProperties, which is no longer public in Avalonia 12.
+        ///     Design.Width/Height are handled by the caller (scaled for the console).
+        /// </summary>
+        private static void ApplyDesignModeProperties(Control target, Control source)
+        {
+            if (source.IsSet(Design.DataContextProperty))
+                target.DataContext = source.GetValue(Design.DataContextProperty);
+
+            if (source.IsSet(Design.DesignStyleProperty))
+                target.Styles.Add(source.GetValue(Design.DesignStyleProperty));
         }
 
         private void WatchFileChanges()
