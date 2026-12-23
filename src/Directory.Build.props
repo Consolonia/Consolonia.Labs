@@ -1,0 +1,9 @@
+<Project>
+    <!-- Labs-only settings. The root Directory.Build.props is synced from Consolonia and overwritten by each sync. -->
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+    <PropertyGroup>
+        <!-- The Consolonia package version the projects reference. -->
+        <ConsoloniaPackageVersion>12.1.4.21</ConsoloniaPackageVersion>
+    </PropertyGroup>
+</Project>
