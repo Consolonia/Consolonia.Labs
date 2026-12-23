@@ -19,4 +19,10 @@ Before starting .NET, the page creates the terminal, loads the fit addon (and op
 globalThis.consolonia = { terminal, fitAddon };
 ```
 
-See [Consolonia.Gallery.Browser](../browser/Consolonia.Gallery.Browser/readme.md) for a complete page.
+The easiest way to start is the `consolonia.browserapp` template from [Consolonia.Labs.Templates](../Consolonia.Labs.Templates/readme.md), which creates a browser head with a complete page:
+
+```
+dotnet new consolonia.browserapp -n MyApp.Browser --app ../MyApp/MyApp.csproj --appType MyApp.App
+```
+
+Consolonia.Browser references `Consolonia.Core` at one exact version: it uses Core internals, so your app must use the Consolonia release it was built for.

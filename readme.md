@@ -15,7 +15,7 @@ If an experiment proves itself, it may graduate into the core Consolonia project
 |---------|---------|-------------|
 | [Consolonia.PreviewHost](src/Consolonia.PreviewHost/readme.md) | [`Consolonia.PreviewHost`](https://www.nuget.org/packages/Consolonia.PreviewHost) (dotnet tool) | Shows a live preview of Consolonia `.axaml` files in the terminal and updates it as you edit. |
 | [Consolonia.Browser](src/Consolonia.Browser/readme.md) | [`Consolonia.Browser`](https://www.nuget.org/packages/Consolonia.Browser) | Runs Consolonia apps in a web browser: compiled to WebAssembly and drawn by xterm.js. |
-| [Consolonia.Gallery.Browser](src/browser/Consolonia.Gallery.Browser/readme.md) | not published | Sample: the Consolonia Gallery running in the browser on Consolonia.Browser. [Live demo](https://consolonia.github.io/Consolonia/). |
+| [Consolonia.Labs.Templates](src/Consolonia.Labs.Templates/readme.md) | [`Consolonia.Labs.Templates`](https://www.nuget.org/packages/Consolonia.Labs.Templates) (prerelease only) | `dotnet new` templates. `consolonia.browserapp` adds a browser head to your app, using Consolonia.Browser. |
 | [Consolonia.Designer](src/Consolonia.Designer/readme.md) | not published | Design-time preview support for IDE XAML previewers. It renders Consolonia views through Consolonia.PreviewHost. |
 
 ## Versions

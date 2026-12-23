@@ -1,0 +1,43 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "https://github.com/consolonia/consolonia/graphs/contributors",
+    "classifications": [
+        "Console",
+        "TUI",
+        "Terminal",
+        "Browser",
+        "WebAssembly",
+        "Consolonia",
+        "Avalonia"
+    ],
+    "identity": "Consolonia.Labs.BrowserApplication",
+    "name": "Consolonia Browser Application (experimental)",
+    "description": "Browser head for a Consolonia app: runs it in a web browser on WebAssembly, drawn by xterm.js. Experimental, from Consolonia Labs.",
+    "shortName": "consolonia.browserapp",
+    "sourceName": "ConsoloniaBrowserAppTemplate",
+    "preferNameDirectory": true,
+    "tags": {
+        "language": "C#",
+        "type": "project"
+    },
+    "symbols": {
+        "app": {
+            "type": "parameter",
+            "datatype": "string",
+            "defaultValue": "",
+            "replaces": "APP_PROJECT_PATH",
+            "description": "Path to the project that contains your App, relative to the new project. Example: ../MyApp/MyApp.csproj"
+        },
+        "HasApp": {
+            "type": "computed",
+            "value": "(app != \"\")"
+        },
+        "appType": {
+            "type": "parameter",
+            "datatype": "string",
+            "defaultValue": "App",
+            "replaces": "APP_TYPE",
+            "description": "Full name of your Application class. Example: MyApp.App"
+        }
+    }
+}

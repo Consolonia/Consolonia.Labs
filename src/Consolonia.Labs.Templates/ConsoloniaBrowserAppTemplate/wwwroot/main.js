@@ -36,7 +36,7 @@ try {
 }
 
 fitAddon.fit();
-terminal.write("Loading Consolonia Gallery…");
+terminal.write("Loading…");
 
 globalThis.consolonia = { terminal, fitAddon, imageAddon };
 

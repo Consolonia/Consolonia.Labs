@@ -17,6 +17,10 @@
 
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
-        <PackageReference Include="Consolonia.Core" Version="$(ConsoloniaPackageVersion)" />
+        <!--
+            Exact version: Consolonia.Browser uses Consolonia.Core internals (InternalsVisibleTo), so it only works
+            with the release it was built against. A different Consolonia then fails at restore, not at run time.
+        -->
+        <PackageReference Include="Consolonia.Core" Version="[$(ConsoloniaPackageVersion)]" />
     </ItemGroup>
 </Project>
