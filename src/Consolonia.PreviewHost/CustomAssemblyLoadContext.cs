@@ -77,7 +77,7 @@ namespace Consolonia.PreviewHost
 
         private static HashSet<string> GetHostAssemblyNames()
         {
-            var tpa = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") ?? string.Empty;
+            string tpa = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES") ?? string.Empty;
             return tpa.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
                 .Select(Path.GetFileNameWithoutExtension)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase)!;
