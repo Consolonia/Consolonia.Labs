@@ -17,17 +17,6 @@
         <ContentTargetFolders>content</ContentTargetFolders>
     </PropertyGroup>
 
-    <PropertyGroup>
-        <!--
-            The browser template references Consolonia.Browser from this same build: the same VersionPrefix and,
-            in CI, the same version suffix. Computed before the beta default below, which applies to this package only.
-        -->
-        <ConsoloniaBrowserPackageVersion>$(VersionPrefix)</ConsoloniaBrowserPackageVersion>
-        <ConsoloniaBrowserPackageVersion Condition="'$(VersionSuffix)' != ''">$(VersionPrefix)-$(VersionSuffix)</ConsoloniaBrowserPackageVersion>
-        <!-- These templates ship as prereleases only: they are not officially supported. -->
-        <VersionSuffix Condition="'$(VersionSuffix)' == ''">beta</VersionSuffix>
-    </PropertyGroup>
-
     <ItemGroup>
         <Compile Remove="**\*" />
         <Content Include="ConsoloniaBrowserAppTemplate\**\*"
@@ -37,10 +26,12 @@
 
     <!--
         Writes the template's project with the real Consolonia.Browser version in place of CONSOLONIA_BROWSER_VERSION
-        and packs that copy. The version includes the CI build number, so it can't be written into the file by hand.
+        and packs that copy. Consolonia.Browser comes from this same build, so it has this package's version, which
+        includes the CI build number and can't be written into the file by hand.
     -->
     <Target Name="StampTemplateConsoloniaBrowserVersion" BeforeTargets="_GetPackageFiles">
         <PropertyGroup>
+            <ConsoloniaBrowserPackageVersion>$(PackageVersion)</ConsoloniaBrowserPackageVersion>
             <_TemplateProject>$(MSBuildThisFileDirectory)ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj</_TemplateProject>
             <_StampedTemplateProject>$(MSBuildThisFileDirectory)$(IntermediateOutputPath)ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj</_StampedTemplateProject>
             <_StampedTemplateText>$([System.IO.File]::ReadAllText('$(_TemplateProject)').Replace('CONSOLONIA_BROWSER_VERSION', '$(ConsoloniaBrowserPackageVersion)'))</_StampedTemplateText>

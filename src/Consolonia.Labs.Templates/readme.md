@@ -1,11 +1,10 @@
 # Consolonia.Labs.Templates
 
-> ⚠️ **EXPERIMENTAL.** These templates are part of [Consolonia Labs](https://github.com/Consolonia/Consolonia.Labs): experimental tools that are not part of the core Consolonia project and are not officially supported. They ship as prerelease versions only. For the supported templates, see [Consolonia.Templates](https://www.nuget.org/packages/Consolonia.Templates).
+> ⚠️ **EXPERIMENTAL.** These templates are part of [Consolonia Labs](https://github.com/Consolonia/Consolonia.Labs): experimental tools that are not part of the core Consolonia project and are not officially supported. For the supported templates, see [Consolonia.Templates](https://www.nuget.org/packages/Consolonia.Templates).
 
 ## Installation
-The package only has prerelease versions, so give the version you want:
 ```
-dotnet new install Consolonia.Labs.Templates::<version>
+dotnet new install Consolonia.Labs.Templates
 ```
 
 ## Templates
