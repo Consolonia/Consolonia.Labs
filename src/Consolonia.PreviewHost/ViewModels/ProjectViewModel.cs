@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Reflection;
-using System.Runtime.Loader;
 using Avalonia;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -9,8 +8,6 @@ namespace Consolonia.PreviewHost.ViewModels
 {
     public partial class ProjectViewModel : ObservableObject
     {
-        private static readonly AssemblyLoadContext LoadContext = new CustomAssemblyLoadContext();
-
         [ObservableProperty] private XamlFileViewModel? _current;
 
         [ObservableProperty] private ObservableCollection<XamlFileViewModel> _files = new();
@@ -29,8 +26,8 @@ namespace Consolonia.PreviewHost.ViewModels
                 .First();
 
             ArgumentNullException.ThrowIfNull(assemblyPath);
-            // load assembly
-            Assembly = LoadContext.LoadFromStream(new MemoryStream(File.ReadAllBytes(assemblyPath)));
+            // load assembly, resolving its dependencies from the project's build output
+            Assembly = new CustomAssemblyLoadContext(assemblyPath).LoadMainAssembly(assemblyPath);
             ArgumentNullException.ThrowIfNull(Assembly);
 
             foreach (string xamlFile in Directory.GetFiles(projectFolder, "*.axaml", SearchOption.AllDirectories))

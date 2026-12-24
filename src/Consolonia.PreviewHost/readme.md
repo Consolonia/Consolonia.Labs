@@ -1,6 +1,9 @@
 ![logo](https://raw.githubusercontent.com/tomlm/ConsoloniaContent/main/Logo.png)
 
 # Consolonia.PreviewHost
+
+> ⚠️ **EXPERIMENTAL.** This package is part of [Consolonia Labs](https://github.com/Consolonia/Consolonia.Labs), a set of experimental tools that are not part of the core Consolonia project. Its behavior may change or break between releases.
+
 This is a tool which enables a live view of a consolonia axaml file, or a consolonia project. 
 
 ![Preview Host](https://raw.githubusercontent.com/tomlm/ConsoloniaContent/main/PreviewHost.gif)
@@ -21,11 +24,11 @@ It will monitor the file or directory for changes, and will automatically update
 
 Run the following command to monitor the project or folder:
 
-``` Conoslonia.PreviewHost <path-to-project-file-or-folder> ```
+``` Consolonia.PreviewHost <path-to-project-file-or-folder> ```
 
 Run following command to monitor a given .axaml file. 
 
-``` Conoslonia.PreviewHost <.axaml file name> ```
+``` Consolonia.PreviewHost <.axaml file name> ```
 
 > NOTE: In single file mode the tool will exit when you hit escape key
 

@@ -1,10 +1,11 @@
+using System.Text.Json;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
 using Consolonia.Core.Infrastructure;
 using Consolonia.PreviewHost.ViewModels;
-using Newtonsoft.Json;
 
 namespace Consolonia.PreviewHost.Views
 {
@@ -44,19 +45,25 @@ namespace Consolonia.PreviewHost.Views
         }
 
 
-        private void ContentControl_DataContextChanged(object? sender, EventArgs e)
+        private async void ContentControl_DataContextChanged(object? sender, EventArgs e)
         {
             base.OnDataContextChanged(e);
 
             var lifetime = (ConsoloniaLifetime)Application.Current!.ApplicationLifetime!;
-            if (lifetime.Args!.Contains("--buffer"))
-                Dispatcher.UIThread.Post(() =>
-                {
-                    var consoleTopLevelImpl = lifetime.MainWindow?.PlatformImpl as ConsoleWindowImpl;
-                    ArgumentNullException.ThrowIfNull(consoleTopLevelImpl);
-                    string json = JsonConvert.SerializeObject(consoleTopLevelImpl.PixelBuffer);
-                    Console.WriteLine(json);
-                });
+            if (!lifetime.Args!.Contains("--buffer"))
+                return;
+
+            // The new content has not been laid out or rendered yet. Let layout run, then wait for the
+            // compositor to apply that frame so the PixelBuffer holds the new content before it is sent.
+            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+            Compositor? compositor = ElementComposition.GetElementVisual(this)?.Compositor;
+            if (compositor != null)
+                await compositor.RequestCommitAsync();
+
+            var consoleTopLevelImpl = lifetime.MainWindow?.PlatformImpl as ConsoleWindowImpl;
+            ArgumentNullException.ThrowIfNull(consoleTopLevelImpl);
+            string json = JsonSerializer.Serialize(consoleTopLevelImpl.PixelBuffer);
+            Console.WriteLine(json);
         }
     }
 }

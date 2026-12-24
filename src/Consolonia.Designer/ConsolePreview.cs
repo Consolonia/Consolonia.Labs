@@ -4,6 +4,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -11,9 +12,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Threading;
+using Consolonia.Controls;
 using Consolonia.Core.Drawing.PixelBufferImplementation;
 using Consolonia.PreviewHost;
-using Newtonsoft.Json;
 
 namespace Consolonia.Designer
 {
@@ -46,6 +47,15 @@ namespace Consolonia.Designer
         private bool _disposedValue;
 
         private Process? _process;
+
+        static ConsolePreview()
+        {
+            // Consolonia's PixelBuffer JSON converters measure text through IConsoleCapabilities, which
+            // only a running Consolonia app registers. The Avalonia designer process has none, so give it one.
+            if (AvaloniaLocator.Current.GetService<IConsoleCapabilities>() == null)
+                AvaloniaLocator.CurrentMutable.Bind<IConsoleCapabilities>()
+                    .ToConstant(new DesignerConsoleCapabilities());
+        }
 
         public ConsolePreview()
         {
@@ -202,7 +212,7 @@ namespace Consolonia.Designer
                     if (!string.IsNullOrEmpty(line))
                     {
                         Debug.WriteLine("BUFFER RECEIVED");
-                        var buffer = JsonConvert.DeserializeObject<PixelBuffer>(line)!;
+                        var buffer = JsonSerializer.Deserialize<PixelBuffer>(line)!;
                         Dispatcher.UIThread.Invoke(() => Content = RenderPixelBuffer(buffer));
                     }
 
@@ -236,7 +246,7 @@ namespace Consolonia.Designer
                     Debug.WriteLine("BUFFER RECEIVED");
                     try
                     {
-                        var buffer = JsonConvert.DeserializeObject<PixelBuffer>(line)!;
+                        var buffer = JsonSerializer.Deserialize<PixelBuffer>(line)!;
                         Dispatcher.UIThread.Invoke(() => Content = RenderPixelBuffer(buffer));
                     }
                     catch (JsonException ex)
@@ -404,7 +414,8 @@ namespace Consolonia.Designer
                 }
                 else
                 {
-                    _textBuilder.Append(pixel.Foreground.Symbol.Complex);
+                    // Consolonia 12 keeps single chars in Symbol.Character; Complex holds only multi-codepoint glyphs
+                    _textBuilder.Append(pixel.Foreground.Symbol.GetText());
                     _textRunCharWidth += pixel.Foreground.Symbol.Width;
 
                     if (pixel.Foreground.Symbol.Width > 1)
@@ -441,6 +452,11 @@ namespace Consolonia.Designer
                 _textBuilder.Clear();
                 _textRunCharWidth = 0;
             }
+        }
+
+        private sealed class DesignerConsoleCapabilities : IConsoleCapabilities
+        {
+            public ConsoleCapabilities Capabilities => ConsoleCapabilities.SupportsComplexEmoji;
         }
     }
 }

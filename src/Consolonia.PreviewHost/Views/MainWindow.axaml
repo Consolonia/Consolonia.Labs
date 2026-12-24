@@ -5,7 +5,7 @@
         xmlns:vm="using:Consolonia.PreviewHost.ViewModels"
         mc:Ignorable="d"
         x:Class="Consolonia.PreviewHost.Views.MainWindow"
-        x:DataType="vm:ProjectViewModel">
+        x:DataType="vm:AppViewModel">
 
     <Grid RowDefinitions="Auto *">
         <Menu>
@@ -30,9 +30,8 @@
                      SelectedItem="{Binding Project.Current}"
                      VerticalAlignment="Stretch">
                 <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Name}"
-                                   x:DataType="vm:XamlFileViewModel" />
+                    <DataTemplate x:DataType="vm:XamlFileViewModel">
+                        <TextBlock Text="{Binding Name}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

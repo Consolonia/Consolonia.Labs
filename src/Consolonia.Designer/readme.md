@@ -1,5 +1,8 @@
 # Consolonia.Designer
-This package **EXPERIMENTAL** Consolonia support for design time previews.
+
+> ⚠️ **EXPERIMENTAL.** This package is part of [Consolonia Labs](https://github.com/Consolonia/Consolonia.Labs), a set of experimental tools that are not part of the core Consolonia project. Its behavior may change or break between releases.
+
+This package adds Consolonia support for design-time previews.
 
 ## Usage
 ```csharp
