@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!-- Leaves the ICU data out of the download. Remove if your app needs culture-specific formatting. -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- Trim only assemblies that declare themselves trimmable: Avalonia apps bind by reflection. -->
+        <TrimMode>partial</TrimMode>
+        <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+        <!-- The project with your App is usually an executable (your console head) too. -->
+        <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    </PropertyGroup>
+
+    <!--
+        dotnet publish -p:BrowserSkia=true links Skia into the runtime, for apps that call UseSkia() (for example to
+        decode images). Add .UseSkia() before .UseConsolonia() in Program.cs as well. This needs the wasm-tools
+        workload and adds about 1 MB (brotli) to the download.
+    -->
+    <PropertyGroup Condition="'$(BrowserSkia)' == 'true'">
+        <WasmBuildNative>true</WasmBuildNative>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Consolonia.Browser" Version="CONSOLONIA_BROWSER_VERSION" />
+    </ItemGroup>
+
+<!--#if (HasApp) -->
+    <ItemGroup>
+        <ProjectReference Include="APP_PROJECT_PATH" />
+    </ItemGroup>
+<!--#else -->
+    <!-- TODO: reference the project that contains your App, for example:
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp\MyApp.csproj" />
+    </ItemGroup>
+    -->
+<!--#endif -->
+</Project>

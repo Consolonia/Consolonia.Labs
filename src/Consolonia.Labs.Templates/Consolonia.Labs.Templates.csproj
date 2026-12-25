@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Core.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+    <PropertyGroup>
+        <NoPackageAnalysis>true</NoPackageAnalysis>
+        <!-- NuGet drops dot-folders such as .template.config without this. -->
+        <NoDefaultExcludes>true</NoDefaultExcludes>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Title>Consolonia Labs Templates</Title>
+        <PackageType>Template</PackageType>
+        <PackageId>Consolonia.Labs.Templates</PackageId>
+        <Description>Experimental dotnet new templates from Consolonia Labs. Not officially supported.</Description>
+        <PackageTags>dotnet-new;templates;console;tui;terminal;consolonia;avalonia;browser;webassembly</PackageTags>
+        <IncludeContentInPack>true</IncludeContentInPack>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <ContentTargetFolders>content</ContentTargetFolders>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="**\*" />
+        <Content Include="ConsoloniaBrowserAppTemplate\**\*"
+                 Exclude="**\bin\**;**\obj\**;**\.vs\**;ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj" />
+        <None Remove="**\bin\**;**\obj\**;**\.vs\**" />
+    </ItemGroup>
+
+    <!--
+        Writes the template's project with the real Consolonia.Browser version in place of CONSOLONIA_BROWSER_VERSION
+        and packs that copy. Consolonia.Browser comes from this same build, so it has this package's version, which
+        includes the CI build number and can't be written into the file by hand.
+    -->
+    <Target Name="StampTemplateConsoloniaBrowserVersion" BeforeTargets="_GetPackageFiles">
+        <PropertyGroup>
+            <ConsoloniaBrowserPackageVersion>$(PackageVersion)</ConsoloniaBrowserPackageVersion>
+            <_TemplateProject>$(MSBuildThisFileDirectory)ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj</_TemplateProject>
+            <_StampedTemplateProject>$(MSBuildThisFileDirectory)$(IntermediateOutputPath)ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj</_StampedTemplateProject>
+            <_StampedTemplateText>$([System.IO.File]::ReadAllText('$(_TemplateProject)').Replace('CONSOLONIA_BROWSER_VERSION', '$(ConsoloniaBrowserPackageVersion)'))</_StampedTemplateText>
+        </PropertyGroup>
+        <Error Condition="!$(_StampedTemplateText.Contains('Include=&quot;Consolonia.Browser&quot; Version=&quot;$(ConsoloniaBrowserPackageVersion)&quot;'))"
+               Text="$(_TemplateProject) must reference Consolonia.Browser with Version=&quot;CONSOLONIA_BROWSER_VERSION&quot;, which is replaced with $(ConsoloniaBrowserPackageVersion) when packing." />
+        <WriteLinesToFile File="$(_StampedTemplateProject)" Lines="$([MSBuild]::Escape($(_StampedTemplateText)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+        <ItemGroup>
+            <Content Include="$(_StampedTemplateProject)"
+                     Pack="true"
+                     PackagePath="content\ConsoloniaBrowserAppTemplate\ConsoloniaBrowserAppTemplate.csproj" />
+            <FileWrites Include="$(_StampedTemplateProject)" />
+        </ItemGroup>
+    </Target>
+</Project>
