@@ -4,6 +4,6 @@
 
     <PropertyGroup>
         <!-- The Consolonia package version the projects reference. -->
-        <ConsoloniaPackageVersion>12.1.4.21</ConsoloniaPackageVersion>
+        <ConsoloniaPackageVersion>12.1.4.22</ConsoloniaPackageVersion>
     </PropertyGroup>
 </Project>
