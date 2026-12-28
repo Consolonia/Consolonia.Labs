@@ -46,6 +46,9 @@ namespace Consolonia.Browser
         [JSImport("getCellHeight", ModuleName)]
         public static partial double GetCellHeight();
 
+        [JSImport("setImageCellSize", ModuleName)]
+        public static partial void SetImageCellSize(int width, int height);
+
         [JSImport("attach", ModuleName)]
         public static partial void Attach(
             [JSMarshalAs<JSType.Function<JSType.String>>]

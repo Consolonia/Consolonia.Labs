@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+    <PropertyGroup>
+<!--#if (Framework == "sdk") -->
+        <!-- The framework of the SDK that builds it, so the plain wasm-tools workload matches if your app needs one. -->
+        <TargetFramework>net$(BundledNETCoreAppTargetFrameworkVersion)</TargetFramework>
+<!--#else -->
+        <TargetFramework>TARGET_FRAMEWORK</TargetFramework>
+<!--#endif -->
+        <OutputType>Exe</OutputType>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!-- Leaves the ICU data out of the download. Remove if your app needs culture-specific formatting. -->
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- Trim only assemblies that declare themselves trimmable: Avalonia apps bind by reflection. -->
+        <TrimMode>partial</TrimMode>
+        <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+        <!-- The project with your App is usually an executable (your console head) too. -->
+        <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Consolonia.Browser" Version="CONSOLONIA_BROWSER_VERSION" />
+    </ItemGroup>
+<!--#if (images) -->
+
+    <PropertyGroup>
+        <!-- Links Skia into the runtime, for UseSkia() and UseConsoloniaImaging(). Needs the wasm-tools workload. -->
+        <WasmBuildNative>true</WasmBuildNative>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Skia" Version="AVALONIA_VERSION" />
+        <PackageReference Include="Consolonia.Imaging" Version="CONSOLONIA_VERSION" />
+    </ItemGroup>
+
+    <!-- Avalonia 12 uses SkiaSharp 3, which has no WebAssembly build for net11's Emscripten (6.0.2); SkiaSharp 4 has one. -->
+    <ItemGroup Condition="$([MSBuild]::VersionGreaterThanOrEquals($([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')), '11.0'))">
+        <PackageReference Include="SkiaSharp" Version="4.159.0" />
+        <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0" />
+        <PackageReference Include="HarfBuzzSharp" Version="15.0.0.100" />
+        <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="15.0.0.100" />
+    </ItemGroup>
+<!--#endif -->
+
+    <!-- Bundles wwwroot/samples into the app's in-memory file system at /samples (net11 and later). The SDK matches these by path relative to wwwroot. -->
+    <ItemGroup>
+        <_Sample Include="wwwroot\samples\**" Exclude="wwwroot\samples\.gitkeep" />
+        <WasmFilesToIncludeInFileSystem Include="@(_Sample->'samples/%(RecursiveDir)%(Filename)%(Extension)'->Replace('\', '/'))" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../APP_NAME/APP_NAME.csproj" />
+    </ItemGroup>
+</Project>

@@ -47,6 +47,55 @@ export function getCellHeight() {
     return screen && term.rows ? screen.clientHeight / term.rows : 0;
 }
 
+let imageCell = null;
+
+// Images arrive sized for width x height cells, but a real cell can be a fraction larger (8.67px at 150% display
+// scaling). addon-image would draw them unscaled, leaving gaps, so tell it the size they were made for and stretch
+// each piece to its cells. This uses private members of the addon.
+export function setImageCellSize(width, height) {
+    const storage = host().imageAddon?._storage;
+    const renderer = storage?._renderer;
+    if (!renderer?.draw || !storage.addImage) {
+        if (host().imageAddon)
+            console.warn("Consolonia.Browser: unknown addon-image version, images may not fill their cells");
+        return;
+    }
+
+    const patched = imageCell !== null;
+    imageCell = { width, height };
+    if (patched)
+        return;
+
+    const addImage = storage.addImage;
+    storage.addImage = image => {
+        Object.defineProperty(renderer, "cellSize", { value: imageCell, configurable: true });
+        try {
+            return addImage.call(storage, image);
+        } finally {
+            delete renderer.cellSize; // back to the prototype's getter
+        }
+    };
+
+    renderer.draw = (spec, tile, col, row, count = 1) => {
+        const cell = renderer.cellSize;
+        if (!renderer._ctx || cell.width <= 0 || cell.height <= 0)
+            return;
+
+        const image = spec.orig;
+        const from = spec.origCellSize;
+        const columns = Math.ceil(image.width / from.width);
+        const sx = (tile % columns) * from.width;
+        const sy = Math.floor(tile / columns) * from.height;
+        // both edges are rounded the same way for every piece, so neighbours meet without a gap or an overlap
+        const left = Math.round(col * cell.width);
+        const top = Math.round(row * cell.height);
+        renderer._ctx.drawImage(
+            image,
+            sx, sy, Math.min(count * from.width, image.width - sx), Math.min(from.height, image.height - sy),
+            left, top, Math.round((col + count) * cell.width) - left, Math.round((row + 1) * cell.height) - top);
+    };
+}
+
 export function attach(onData, onResize) {
     term.onData(onData);
     term.onResize(e => onResize(e.cols, e.rows));

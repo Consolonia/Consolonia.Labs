@@ -115,14 +115,16 @@ namespace Consolonia.Browser
             BrowserInterop.SetPointerShape(shape);
         }
 
-        // Rounded down, so a sixel image sized in whole pixels per cell never spills into the next cell.
+        // Consolonia sizes images in whole pixels per cell; SetImageCellSize has them scaled to the real cell.
         protected override (int CellWidth, int CellHeight) GetConsoleCellSize()
         {
             int width = (int)BrowserInterop.GetCellWidth();
             int height = (int)BrowserInterop.GetCellHeight();
-            return width > 0 && height > 0
-                ? (width, height)
-                : (FallbackCellPixelWidth, FallbackCellPixelHeight);
+            if (width <= 0 || height <= 0)
+                (width, height) = (FallbackCellPixelWidth, FallbackCellPixelHeight);
+
+            BrowserInterop.SetImageCellSize(width, height);
+            return (width, height);
         }
 
         // There is no synchronous way to read a reply from xterm.js, and nothing needs one.

@@ -43,7 +43,7 @@ namespace Consolonia
 
                     // ConsoloniaPlatform's render timer needs a thread of its own, and Avalonia's default
                     // dispatcher blocks in a loop of its own. These two run on the browser's event loop.
-                    var renderTimer = new BrowserRenderTimer(30);
+                    var renderTimer = new BrowserRenderTimer(60);
                     AvaloniaLocator.CurrentMutable
                         .Bind<IRenderTimer>().ToConstant(renderTimer)
                         .Bind<IRenderLoop>().ToConstant(RenderLoop.FromTimer(renderTimer));

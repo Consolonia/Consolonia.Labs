@@ -6,6 +6,13 @@ import { ImageAddon } from "https://cdn.jsdelivr.net/npm/@xterm/addon-image@0.9.
 import { WebglAddon } from "https://cdn.jsdelivr.net/npm/@xterm/addon-webgl@0.19.0/lib/addon-webgl.mjs";
 import { dotnet } from "./_framework/dotnet.js";
 
+// addon-image 0.9.0 asks for a desynchronized canvas, which some GPUs draw as opaque: the first image would
+// black out all the text. Fixed upstream in xtermjs/xterm.js#5766; remove this once a release has it.
+const getContext = HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext = function (type, options) {
+    return getContext.call(this, type, options?.desynchronized ? { ...options, desynchronized: false } : options);
+};
+
 const terminal = new Terminal({
     allowProposedApi: true, // required by the unicode11 addon
     fontFamily: '"Cascadia Mono", Consolas, "DejaVu Sans Mono", Menlo, monospace',

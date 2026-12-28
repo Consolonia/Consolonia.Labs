@@ -14,8 +14,7 @@
     "name": "Consolonia Browser Application (experimental)",
     "description": "Browser head for a Consolonia app: runs it in a web browser on WebAssembly, drawn by xterm.js. Experimental, from Consolonia Labs.",
     "shortName": "consolonia.browserapp",
-    "sourceName": "ConsoloniaBrowserAppTemplate",
-    "preferNameDirectory": true,
+    "preferNameDirectory": false,
     "tags": {
         "language": "C#",
         "type": "project"
@@ -24,20 +23,88 @@
         "app": {
             "type": "parameter",
             "datatype": "string",
-            "defaultValue": "",
-            "replaces": "APP_PROJECT_PATH",
-            "description": "Path to the project that contains your App, relative to the new project. Example: ../MyApp/MyApp.csproj"
+            "isRequired": true,
+            "replaces": "APP_NAME",
+            "fileRename": "AppName",
+            "description": "Name of your app's project, in a folder of the same name next to where you run this: Foo for Foo/Foo.csproj. Creates Foo.Browser, which starts it with Foo.Program.BuildAvaloniaApp()."
         },
-        "HasApp": {
-            "type": "computed",
-            "value": "(app != \"\")"
-        },
-        "appType": {
+        "rootNamespace": {
             "type": "parameter",
             "datatype": "string",
-            "defaultValue": "App",
-            "replaces": "APP_TYPE",
-            "description": "Full name of your Application class. Example: MyApp.App"
+            "description": "Namespace of your app's Program class, if it isn't the project name: EditNET for Edit.NET. Defaults to --app."
+        },
+        "namespaceName": {
+            "type": "generated",
+            "generator": "coalesce",
+            "parameters": {
+                "sourceVariableName": "rootNamespace",
+                "fallbackVariableName": "app"
+            },
+            "replaces": "ROOT_NAMESPACE"
+        },
+        "Framework": {
+            "type": "parameter",
+            "datatype": "choice",
+            "choices": [
+                {
+                    "choice": "sdk",
+                    "description": "the framework of the SDK that builds it"
+                },
+                {
+                    "choice": "net8.0"
+                },
+                {
+                    "choice": "net9.0"
+                },
+                {
+                    "choice": "net10.0"
+                },
+                {
+                    "choice": "net11.0"
+                }
+            ],
+            "defaultValue": "sdk",
+            "replaces": "TARGET_FRAMEWORK",
+            "description": "Target framework. sdk (the default) uses the framework of the SDK that builds the project, so the wasm-tools workload always matches."
+        },
+        "httpPort": {
+            "type": "generated",
+            "generator": "port",
+            "parameters": {
+                "low": 5000,
+                "high": 5300
+            },
+            "replaces": "HTTP_PORT"
+        },
+        "httpsPort": {
+            "type": "generated",
+            "generator": "port",
+            "parameters": {
+                "low": 7000,
+                "high": 7300
+            },
+            "replaces": "HTTPS_PORT"
+        },
+        "images": {
+            "type": "computed",
+            "value": "false"
         }
-    }
+    },
+    "primaryOutputs": [
+        {
+            "path": "AppName.Browser/AppName.Browser.csproj"
+        }
+    ],
+    "postActions": [
+        {
+            "description": "Adds the project to the solution in this folder or above it.",
+            "manualInstructions": [
+                {
+                    "text": "Add the project to your solution: dotnet sln add AppName.Browser/AppName.Browser.csproj"
+                }
+            ],
+            "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+            "continueOnError": true
+        }
+    ]
 }
