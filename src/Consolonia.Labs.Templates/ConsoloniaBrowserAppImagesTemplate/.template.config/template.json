@@ -1,0 +1,118 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "https://github.com/consolonia/consolonia/graphs/contributors",
+    "classifications": [
+        "Console",
+        "TUI",
+        "Terminal",
+        "Browser",
+        "WebAssembly",
+        "Consolonia",
+        "Avalonia"
+    ],
+    "identity": "Consolonia.Labs.BrowserApplication.Images",
+    "name": "Consolonia Browser Application with images (experimental)",
+    "description": "Browser head for a Consolonia app that uses Skia or Consolonia.Imaging (UseSkia(), UseConsoloniaImaging()): runs it in a web browser on WebAssembly, drawn by xterm.js. Needs the wasm-tools workload. Experimental, from Consolonia Labs.",
+    "shortName": "consolonia.browserapp.images",
+    "preferNameDirectory": false,
+    "tags": {
+        "language": "C#",
+        "type": "project"
+    },
+    "symbols": {
+        "app": {
+            "type": "parameter",
+            "datatype": "string",
+            "isRequired": true,
+            "replaces": "APP_NAME",
+            "fileRename": "AppName",
+            "description": "Name of your app's project, in a folder of the same name next to where you run this: Foo for Foo/Foo.csproj. Creates Foo.Browser, which starts it with Foo.Program.BuildAvaloniaApp()."
+        },
+        "rootNamespace": {
+            "type": "parameter",
+            "datatype": "string",
+            "description": "Namespace of your app's Program class, if it isn't the project name: EditNET for Edit.NET. Defaults to --app."
+        },
+        "namespaceName": {
+            "type": "generated",
+            "generator": "coalesce",
+            "parameters": {
+                "sourceVariableName": "rootNamespace",
+                "fallbackVariableName": "app"
+            },
+            "replaces": "ROOT_NAMESPACE"
+        },
+        "Framework": {
+            "type": "parameter",
+            "datatype": "choice",
+            "choices": [
+                {
+                    "choice": "sdk",
+                    "description": "the framework of the SDK that builds it"
+                },
+                {
+                    "choice": "net8.0"
+                },
+                {
+                    "choice": "net9.0"
+                },
+                {
+                    "choice": "net10.0"
+                },
+                {
+                    "choice": "net11.0"
+                }
+            ],
+            "defaultValue": "sdk",
+            "replaces": "TARGET_FRAMEWORK",
+            "description": "Target framework. sdk (the default) uses the framework of the SDK that builds the project, so the wasm-tools workload always matches."
+        },
+        "httpPort": {
+            "type": "generated",
+            "generator": "port",
+            "parameters": {
+                "low": 5000,
+                "high": 5300
+            },
+            "replaces": "HTTP_PORT"
+        },
+        "httpsPort": {
+            "type": "generated",
+            "generator": "port",
+            "parameters": {
+                "low": 7000,
+                "high": 7300
+            },
+            "replaces": "HTTPS_PORT"
+        },
+        "images": {
+            "type": "computed",
+            "value": "true"
+        },
+        "templateName": {
+            "type": "generated",
+            "generator": "constant",
+            "parameters": {
+                "value": "consolonia.browserapp.images"
+            },
+            "replaces": "TEMPLATE_NAME"
+        }
+    },
+    "primaryOutputs": [
+        {
+            "path": "AppName.Browser/AppName.Browser.csproj"
+        }
+    ],
+    "postActions": [
+        {
+            "description": "Adds the project to the solution in this folder or above it.",
+            "manualInstructions": [
+                {
+                    "text": "Add the project to your solution: dotnet sln add AppName.Browser/AppName.Browser.csproj"
+                }
+            ],
+            "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
+            "continueOnError": true
+        }
+    ]
+}

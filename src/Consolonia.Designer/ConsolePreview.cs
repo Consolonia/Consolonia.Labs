@@ -375,7 +375,7 @@ namespace Consolonia.Designer
             private Color _lastBackgroundColor;
             private Color _lastForegroundColor;
             private FontStyle? _lastStyle;
-            private TextDecorationLocation? _lastTextDecorations;
+            private PixelTextDecoration? _lastTextDecorations;
             private FontWeight? _lastWeight;
             private double _textRunCharWidth;
 
@@ -440,9 +440,10 @@ namespace Consolonia.Designer
                     FontSize = 17,
                     TextDecorations = _lastTextDecorations switch
                     {
-                        TextDecorationLocation.Underline => TextDecorations.Underline,
-                        TextDecorationLocation.Strikethrough => TextDecorations.Strikethrough,
-                        _ => null
+                        null => null,
+                        PixelTextDecoration.Strikethrough => TextDecorations.Strikethrough,
+                        // The preview draws double, dotted and dashed underlines as plain underlines.
+                        _ => TextDecorations.Underline
                     }
                 };
 
