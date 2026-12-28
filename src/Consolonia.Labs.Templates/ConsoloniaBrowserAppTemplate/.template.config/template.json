@@ -88,6 +88,14 @@
         "images": {
             "type": "computed",
             "value": "false"
+        },
+        "templateName": {
+            "type": "generated",
+            "generator": "constant",
+            "parameters": {
+                "value": "consolonia.browserapp"
+            },
+            "replaces": "TEMPLATE_NAME"
         }
     },
     "primaryOutputs": [

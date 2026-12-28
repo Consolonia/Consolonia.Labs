@@ -58,6 +58,8 @@ If `UseAutoDetectedConsole()` stays in `BuildAvaloniaApp()`, the browser app fai
 #### Running it
 The new project is added to the solution in that folder or above it, if there is one. Run it with `dotnet run --project MyApp.Browser`, or set it as the startup project and press F5 to debug it in the browser.
 
+The page shows your app in a terminal window with a title bar and a footer. Edit `wwwroot/index.html` to change it, and point the footer's Source link at your repository.
+
 The generated project references the Consolonia.Browser version from the same Labs release as this template. Consolonia.Browser needs at least the Consolonia version it was built against, so an app on an older Consolonia is lifted to that version.
 
 To deploy it, publish: `dotnet publish -c Release -o <folder>`. The site is `<folder>/wwwroot`. Host it on any static web server.

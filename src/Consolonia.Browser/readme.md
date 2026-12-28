@@ -29,6 +29,20 @@ The head starts your app with `MyApp.Program.BuildAvaloniaApp()`, so keep `UseAu
 
 xterm.js's webgl addon is optional too, and draws faster than its default renderer.
 
+### Images
+To draw images as real pixels, use Consolonia.Imaging in your app (`UseConsoloniaImaging()`), and load and register `@xterm/addon-image` in the page:
+
+```js
+const imageAddon = new ImageAddon({ sixelSupport: true, iipSupport: false });
+terminal.loadAddon(imageAddon);
+globalThis.consolonia = { terminal, fitAddon, imageAddon };
+```
+
+- **Use version 0.9.0.** Consolonia.Browser scales images to the terminal's cells through private members of the addon. With a version it doesn't recognize, it logs a warning and images may leave gaps.
+- **If the first image hides all the text,** the GPU is drawing the addon's desynchronized canvas as opaque ([xtermjs/xterm.js#5766](https://github.com/xtermjs/xterm.js/pull/5766) fixes it, but isn't in a stable release yet). Copy the `getContext` workaround from the template's [`main.js`](../Consolonia.Labs.Templates/ConsoloniaBrowserAppTemplate/AppName.Browser/wwwroot/main.js).
+
+The `consolonia.browserapp.images` template sets all of this up.
+
 ## Limitations
 - **One thread:** the app, its rendering and the page share the browser's main thread. Consolonia.Browser doesn't support multithreaded WebAssembly (`WasmEnableThreads`).
   - `async`/`await` and `Task.Delay` work as usual.

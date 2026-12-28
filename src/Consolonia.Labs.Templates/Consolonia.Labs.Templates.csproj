@@ -32,8 +32,8 @@
 
     <!--
         Writes the template's project with real versions in place of CONSOLONIA_BROWSER_VERSION, CONSOLONIA_VERSION and
-        AVALONIA_VERSION, and packs that copy for both templates. Consolonia.Browser comes from this same build, so it has this package's
-        version, which includes the CI build number and can't be written into the file by hand.
+        AVALONIA_VERSION, and packs that copy for both templates. Consolonia.Browser comes from this same build, so it
+        has this package's version, which includes the CI build number and can't be written into the file by hand.
     -->
     <Target Name="StampTemplateVersions" BeforeTargets="_GetPackageFiles">
         <PropertyGroup>
